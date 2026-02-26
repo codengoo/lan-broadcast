@@ -1,0 +1,44 @@
+{
+  "name": "lan-broadcast",
+  "version": "0.1.0",
+  "description": "TypeScript library for LAN discovery via UDP broadcast and HTTP sync",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "example:a": "npm run build && node examples/machine-a.mjs",
+    "example:b": "npm run build && node examples/machine-b.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "lan",
+    "udp",
+    "broadcast",
+    "discovery",
+    "sync"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsdown": "^0.15.3",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
